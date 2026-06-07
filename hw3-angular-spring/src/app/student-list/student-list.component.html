@@ -1,0 +1,56 @@
+<!--
+  Vu Nguyen (NetID: vnguy7, Gnumber: G01390056).
+  This template displays the list of student surveys and provides update/delete controls.
+-->
+<div id="top" class="heading-box" style="margin-top: 20px;">
+  <h1>George Mason University - Student Survey List</h1>
+</div>
+
+<div class="nav-buttons">
+  <a class="nav-btn nav-btn--secondary" routerLink="">Home</a>
+</div>
+
+<div class="list-container">
+  <h3>Student Survey Submissions</h3>
+  <p *ngIf="loading">Loading surveys...</p>
+  <p *ngIf="actionMessage" class="action-message">{{ actionMessage }}</p>
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+  <table *ngIf="surveys.length > 0; else noData">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>City</th>
+        <th>State</th>
+        <th>Survey Date</th>
+        <th>Recommendation</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let survey of surveys">
+        <td>{{ survey.id }}</td>
+        <td>{{ survey.firstName }}</td>
+        <td>{{ survey.lastName }}</td>
+        <td>{{ survey.city }}</td>
+        <td>{{ survey.state }}</td>
+        <td>{{ survey.surveyDate }}</td>
+        <td>{{ survey.recommendation }}</td>
+        <td class="actions-cell">
+          <button type="button" class="action-link" (click)="onUpdateSurvey(survey)">
+            Update
+          </button>
+          <button type="button" class="action-link action-link--delete" (click)="onDeleteSurvey(survey)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noData>
+    <p>No student surveys available.</p>
+  </ng-template>
+</div>

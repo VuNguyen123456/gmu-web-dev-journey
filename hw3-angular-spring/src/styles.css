@@ -1,0 +1,210 @@
+/* Global styles (GMU theme + shared layout) */
+
+/* Base typography */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+html {
+  height: 100%;
+  line-height: 1.8;
+  background-color: #f5f5f5;
+}
+
+/* Headings */
+h1 {
+  color: #006633;
+}
+
+h3 {
+  color: #006633;
+  border-bottom: 2px solid #FFCC33;
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+/* Containers / layout */
+.survey-container {
+  background: #fff;
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 40px;
+  border: 2px solid #006633;
+}
+
+.heading-box {
+  border: 5px solid #006633;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 90%;
+  background-color: white;
+  text-align: center;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Form controls */
+.form-control {
+  margin-bottom: 20px;
+}
+
+.form-control label {
+  display: block;
+  margin-bottom: 5px;
+  color: #006633;
+}
+
+.form-control label .required {
+  color: red;
+}
+
+.form-control input,
+.form-control textarea,
+.form-control select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+
+.form-control input:focus,
+.form-control textarea:focus,
+.form-control select:focus {
+  border-color: #FFCC33;
+  outline: 2px solid #FFCC33;
+}
+
+/* Checkbox + radio groups */
+.checkbox-group .required,
+.radio-group .required {
+  color: red;
+}
+
+.checkbox-group > div > label,
+.radio-group > div > label {
+  display: block;
+  margin-bottom: 8px;
+  color: #006633;
+}
+
+.checkbox-group label,
+.radio-group label {
+  display: block;
+  margin: 6px 0;
+}
+
+.checkbox-group input[type='checkbox'],
+.radio-group input[type='radio'] {
+  width: auto;
+  margin-right: 8px;
+}
+
+/* Buttons */
+button[type='submit'] {
+  background-color: #006633;
+  color: white;
+  padding: 12px 24px;
+  margin-top: 20px;
+  border: none;
+}
+
+button[type='submit']:hover {
+  background-color: #004d26;
+}
+
+button[type='button'],
+button[type='reset'] {
+  background-color: #FFCC33;
+  color: white;
+  padding: 12px 24px;
+  margin-top: 20px;
+  border: none;
+}
+
+button[type='button']:hover,
+button[type='reset']:hover {
+  background-color: #e6b800;
+}
+
+/* Links */
+a {
+  color: #006633;
+}
+
+a:hover {
+  color: #004d26;
+}
+
+/* Home navigation buttons */
+.nav-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 24px auto 10px;
+}
+
+.nav-btn {
+  align-items: center;
+  border-radius: 8px;
+  display: inline-flex;
+  justify-content: center;
+  letter-spacing: 0.2px;
+  min-width: 140px;
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 2px solid transparent;
+  font-weight: 600;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.nav-btn:active {
+  transform: translateY(1px);
+}
+
+.nav-btn--primary {
+  background: #006633;
+  color: #fff;
+  border-color: #006633;
+}
+
+.nav-btn--primary:hover {
+  background: #004d26;
+  border-color: #004d26;
+  color: #FFCC33;
+  box-shadow: 0 6px 14px rgba(0, 102, 51, 0.25);
+}
+
+.nav-btn--secondary {
+  background: #FFCC33;
+  border-color: #e0b000;
+  color: #2f2f2f;
+}
+
+.nav-btn--secondary:hover {
+  background: #e6b800;
+  border-color: #c89f00;
+  box-shadow: 0 6px 14px rgba(224, 176, 0, 0.25);
+}
+
+/* Custom GMU highlight class (if used elsewhere) */
+.gmu-style {
+  color: #006633;
+  font-weight: 600;
+  border-left: 4px solid #FFCC33;
+  padding-left: 15px;
+  background-color: rgba(255, 204, 51, 0.1);
+  padding: 10px 15px;
+  margin: 10px 0;
+}

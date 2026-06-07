@@ -1,0 +1,614 @@
+<!-- Vu Nguyen -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>CS Department Survey - George Mason University</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css">
+<style>
+/* Using Arial font for everything: clean and readable */
+body,h1,h2,h3,h4,h5,h6 {font-family: Arial, Helvetica, sans-serif}
+
+/* Light gray background for the whole page: gives it a nice soft look */
+body { background-color: #f5f5f5; }
+
+/* Headings get that classic GMU green color */
+h1 { color: #006633; }
+h3 { color: #006633; border-bottom: 2px solid #FFCC33; }
+
+/* The header box at the top: GMU green border, white background, centered */
+.heading-box {
+  border: 5px solid #006633;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 90%;
+  background-color: white;
+  text-align: center;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Form field styling: spacing between fields, labels in GMU green, required fields marked in red */
+.form-control { margin-bottom: 20px; }
+.form-control label { display: block; margin-bottom: 5px; color: #006633; }
+.form-control label .required { color: red; }
+/* All form inputs get full width, some padding, and a simple border */
+.form-control input, .form-control textarea, .form-control select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+/* When you focus on an input, it highlights with GMU gold: nice visual feedback */
+.form-control input:focus, .form-control textarea:focus, .form-control select:focus {
+  border-color: #FFCC33;
+  outline: 2px solid #FFCC33;
+}
+
+/* Required asterisks for checkbox and radio groups also get red color */
+.checkbox-group .required, .radio-group .required { color: red; }
+
+/* Submit button*/
+button[type="submit"] {
+  background-color: #006633;
+  color: white;
+  padding: 12px 24px;
+  margin-top: 20px;
+  border: none;
+}
+button[type="submit"]:hover { background-color: #004d26; }
+
+/* Reset button*/
+button[type="reset"] {
+  background-color: #FFCC33;
+  color: white;
+  padding: 12px 24px;
+  margin-top: 20px;
+  border: none;
+}
+button[type="reset"]:hover { background-color: #FFCC33; }
+
+/* Links */
+a { color: #006633; }
+a:hover { color: #004d26; }
+
+/* The main survey container */
+.survey-container {
+  background: #fff;
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 40px;
+  border: 2px solid #006633;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header section: GMU branded header box with department name -->
+<div class="heading-box" style="margin-top: 20px;">
+  <h1>George Mason University - Computer Science Department</h1>
+</div>
+
+<div class="heading-box" style="margin-top: 20px;">
+  <h1>Cookies</h1>
+  <p id="cookie-greeting"></p>
+  <p id="cookie-link"></p>
+</div>
+
+<!-- Main survey container -->
+<div class="survey-container">
+  <!-- Back link -->
+  <a href="csdep.html" class="back-link"><i class="fa fa-arrow-left"></i> Back to CS Department Page</a>
+  <br><br>
+  <h3 class="w3-center">Survey</h3>
+  <p class="w3-center w3-large">Please fill out the survey to help us improve our website.</p>
+  <!-- Main survey form: autocomplete is enabled to help users fill it out faster -->
+  <form id="form" onsubmit="return handleValidation" autocomplete="on">
+    <!-- Personal Information Section: All required fields marked with red asterisk -->
+    <div class="form-control">
+        <label for="username" id="label-username">Username <span class="required">*</span></label>
+        <input type="text" id="username" name="username" autocomplete="username" required autofocus placeholder="jdoe" />
+        <span id="username-error" style="color:red; font-size:0.9em;"></span>
+    </div>
+    <div class="form-control">
+      <label for="street-address" id="label-street-address">Street Address <span class="required">*</span></label>
+      <input type="text" id="street-address" name="street-address" autocomplete="street-address" required placeholder="123 Main St" />
+      <span id="address-error" style="color:red; font-size:0.9em;"></span>
+    </div>
+    <div class="form-control">
+        <label for="city" id="label-city">City <span class="required">*</span></label>
+        <span id="city" name="city" autocomplete="address-level2" required placeholder="Fairfax" />
+    </div>
+    <div class="form-control">
+        <label for="state" id="label-state">State <span class="required">*</span></label>
+        <span id="state" name="state" autocomplete="address-level1" required placeholder="VA" />
+    </div>
+    <div class="form-control">
+        <label for="zip" id="label-zip">Zip <span class="required">*</span></label>
+        <input type="text" id="zip" name="zip" autocomplete="postal-code" required placeholder="22030" onblur="populateFromZIPCode(this.value)" />
+        <p id="populateFromZIPCode" style="color:red; margin-top:5px;"></p>
+    </div>
+    <div class="form-control">
+        <label for="phone-number" id="label-phone-number">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="phone-number" name="phone-number" autocomplete="tel" required placeholder="(703) 555-1234" />
+    </div>
+    <div class="form-control">
+        <label for="email" id="label-email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required placeholder="john.doe@example.com" />
+        <span id="email-error" style="color:red; font-size:0.9em;"></span>
+    </div>
+    <!-- Optional fields: URL and survey date don't have required asterisks -->
+    <div class="form-control">
+        <label for="url" id="label-url">URL</label>
+        <input type="url" id="url" name="url" autocomplete="url" placeholder="https://www.example.com" />
+    </div>
+    <div class="form-control">
+        <label for="survey-date" id="label-survey-date">Date of Survey</label>
+        <input type="date" id="survey-date" name="survey-date" autocomplete="off" title="MM/DD/YYYY (e.g., 01/24/2025)" />
+    </div>
+    <!-- High School Graduation Date: Split into month and year fields using flexbox layout -->
+    <div class="form-control">
+        <label for="grad-month" id="label-grad-month">High School Graduation Date</label>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+            <div style="flex: 1;">
+                <label for="grad-month" style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #666;">Month</label>
+                <!-- Using datalist for month input: gives dropdown suggestions as user types -->
+                <input type="text" id="grad-month" name="grad-month" list="months" autocomplete="off" placeholder="Jan" />
+                <datalist id="months">
+                    <option value="Jan">January</option>
+                    <option value="Feb">February</option>
+                    <option value="Mar">March</option>
+                    <option value="Apr">April</option>
+                    <option value="May">May</option>
+                    <option value="Jun">June</option>
+                    <option value="Jul">July</option>
+                    <option value="Aug">August</option>
+                    <option value="Sep">September</option>
+                    <option value="Oct">October</option>
+                    <option value="Nov">November</option>
+                    <option value="Dec">December</option>
+                </datalist>
+            </div>
+            <div style="flex: 1;">
+                <label for="grad-year" style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #666;">Year</label>
+                <!-- Year field with pattern validation: must be 4 digits -->
+                <input type="text" id="grad-year" name="grad-year" autocomplete="off" placeholder="2024" pattern="[0-9]{4}" maxlength="4" />
+            </div>
+        </div>
+    </div>
+    <!-- Checkbox group: users can select multiple options about what they like -->
+    <div class="checkbox-group">
+      <div><label>What do you like most about the campus?</label></div>
+      <label>
+        <input type="checkbox" name="campus" value="Student"> Student
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Location"> Location
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Campus"> Campus
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Atmosphere"> Atmosphere
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Dorm Rooms"> Dorm Rooms
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Sports"> Sports
+      </label>
+      <span id="checkbox-error" style="color:red; font-size:0.9em;"></span>
+    </div>
+    <!-- Radio group: users must select exactly one option (required field) -->
+    <div class="radio-group">
+      <div><label>How did you become interested in the university? <span class="required">*</span></label></div>
+      <label>
+        <input type="radio" name="interest_source" value="friends" required>
+        Friends
+      </label>
+      <label>
+        <input type="radio" name="interest_source" value="television" required>
+        Television
+      </label> 
+      <label>
+        <input type="radio" name="interest_source" value="internet" required>
+        Internet
+      </label>
+      <label>
+        <input type="radio" name="interest_source" value="other" required>
+        Other
+      </label>
+      <span id="radio-error" style="color:red; font-size:0.9em;"></span>
+    </div>
+    <!-- Recommendation dropdown: required field with three options -->
+    <div class="form-control">
+      <label for="recommendation" id="label-recommendation">How likely are you to recommend this school to other prospective students? <span class="required">*</span></label>
+      <select id="recommendation" name="recommendation" required>
+        <option value="">-- Please select an option --</option>
+        <option value="Very Likely">Very Likely</option>
+        <option value="Likely">Likely</option>
+        <option value="Unlikely">Unlikely</option>
+      </select>
+    </div>
+    <!-- Optional comments section: textarea for longer responses -->
+    <div class="form-control">
+      <label for="comments" id="label-comments">Additional Comments</label>
+      <textarea id="comments" name="comments" autocomplete="off" rows="5" placeholder="I really enjoyed visiting the campus and learning about the CS programs..."></textarea>
+    </div>
+    <!-- Submit button: triggers form submission -->
+    <button type="submit" value="submit" onclick="return handleValidation()">Submit</button>
+    <!-- Reset button: clears all form fields -->
+    <button type="reset" onclick="handleclickReset()">Reset</button>
+  </form>
+  <!-- Another back link at the bottom of the form for convenience -->
+  <div style="text-align: center; margin-top: 30px;">
+    <a href="csdep.html" class="back-link"><i class="fa fa-arrow-left"></i> Back to CS Department Page</a>
+  </div>
+</div>
+<div class="survey-container">
+  <h3 class="w3-center">Computing</h3>
+  <form id="form" autocomplete="on">
+    <div class="form-control">
+      <label for="data">Data <span style="color:red">*</span></label>
+      <input
+        type="text"
+        id="data"
+        name="data"
+        required
+        placeholder="1,2,3,4,5,6,7,8,9,10"
+        onblur="handleOnBlur()"
+      />
+      <!-- Error Message -->
+      <p id="error-message" style="color:red;"></p>
+      <!-- Results -->
+      <p id="average-display"></p>
+      <p id="max-display"></p>
+    </div>
+  </form>
+</div>
+
+<!-- Footer with GMU colors: green on top, gold on bottom gradient -->
+<footer class="w3-center w3-padding-64" style="background: linear-gradient(to bottom, #006633 0%, #006633 50%, #FFCC33 50%, #FFCC33 100%); color: white; margin-top: 40px;">
+  <p style="color: white; margin-top: 20px;">George Mason University - Computer Science Department</p>
+  <p style="color: #FFCC33; margin-top: 10px;">© 2025 All Rights Reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<script>
+// Function to convert the comma-separated string input into an array of integers
+function convertDataToArray() {
+    const dataString = document.getElementById('data').value;
+
+    const dataArray = dataString
+        .split(',')
+        .map(num => parseInt(num.trim()));
+
+    return dataArray;
+}
+
+// Function to validate the input data: checks for exactly 10 numbers and that they are between 1 and 100
+function validateInput(dataArray) {
+    const errorElement = document.getElementById("error-message");
+    errorElement.textContent = "";
+
+    // Must be exactly 10 numbers
+    if (dataArray.length !== 10) {
+        errorElement.textContent = "Please enter exactly 10 numbers separated by commas.";
+        return false;
+    }
+
+    // Must be numbers between 1 and 100
+    for (let num of dataArray) {
+        if (isNaN(num) || num < 1 || num > 100) {
+            errorElement.textContent = "Numbers must be between 1 and 100 only.";
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Function to calculate the average of the numbers in the array
+function calculateAverage(dataArray) {
+    const sum = dataArray.reduce((acc, val) => acc + val, 0);
+    return sum / dataArray.length;
+}
+
+// Function to find the maximum value in the array
+function findMaxValue(dataArray) {
+    return Math.max(...dataArray);
+}
+
+// Event handler for when the input field loses focus: validates input and updates results
+function handleOnBlur() {
+    const dataArray = convertDataToArray();
+
+    if (!validateInput(dataArray)) {
+        // Clear results if invalid
+        document.getElementById("average-display").textContent = "";
+        document.getElementById("max-display").textContent = "";
+        return;
+    }
+
+    const average = calculateAverage(dataArray);
+    const maxValue = findMaxValue(dataArray);
+
+    document.getElementById("average-display")
+        .textContent = "Average: " + average.toFixed(2);
+
+    document.getElementById("max-display")
+        .textContent = "Maximum: " + maxValue;
+}
+
+  // Function to get a cookie value by name: used for retrieving user preferences or session data
+  function getCookie(name) {
+    // Split the cookie string into individual cookies
+    const cookies = document.cookie.split(';');
+
+    // Loop through the cookies to find the one with the matching name
+    // cookies are in the format "name=value", so we split on '=' and check the name part
+    for(let i = 0; i < cookies.length; i++) {
+        const cookiePair = cookies[i].trim().split('=');
+
+        if (cookiePair[0] === name) {
+            return decodeURIComponent(cookiePair[1]);
+        }
+    }
+
+    return null;
+  }
+
+  // Function to set a cookie: used for storing user preferences or session data
+  function setCookie(name, value, days) {
+    const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString(); // Set the expiration date for the cookie based on the number of days specified
+    document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/;`; // Create the cookie string in the format "name=value; expires=expirationDate; path=/;" and set it in the document.cookie
+  }
+
+  // Function to handle when the user indicates they are not the person stored in the cookie
+  function wrongPerson(){
+    document.cookie = "name=null;" + " expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"; // Delete the "name" cookie by setting its value to "null" and its expiration date to a past date
+    location.reload(); // Reload the page to prompt for name again
+  }
+
+  // On page load, check for the "name" cookie and display a greeting
+  window.onload = function () {
+    var now = new Date();
+    var hour = now.getHours();
+    var name = getCookie("name");
+    var greeting;
+
+    if(hour < 12){
+      greeting = "Good Morning ";
+    }
+    else{
+      hour = hour - 12; // Convert to 12-hour format to display PM times
+      if(hour < 6){
+        greeting = "Good Afternoon ";
+      }
+      else{
+        greeting = "Good Evening ";
+      }
+    }
+
+    if (!name) {
+      name = prompt("Please enter your name:");
+      if (name) {
+        setCookie("name", name, 7);
+      }
+    }
+
+    // If we have a name, display the greeting and the "Not you?" link
+    if(name){
+      document.getElementById("cookie-greeting").textContent = greeting + name + ", welcome to SWE642 Survey";
+      document.getElementById("cookie-link").innerHTML = "<a href='#' onclick='wrongPerson()'>Not " + name + "? Click here</a>";
+    }
+  } 
+
+  // Check if name is valid: only letters allowed, no numbers or special characters
+  function nameValid(input){
+    const regex = /^[A-Za-z]*$/;
+    return regex.test(input);
+  }
+
+  // Check if address is valid: allows letters, numbers, spaces, commas, apostrophes, and hyphens
+  function addressValid(input){
+    const regex = /^[0-9a-zA-Z\s,'-]*$/;
+    return regex.test(input);
+  } 
+
+  // Handle validation of username, address, checkbox, email, and radio when the form is submitted
+  function handleValidation(){
+    document.getElementById("username-error").textContent = "";
+    document.getElementById("address-error").textContent = "";
+    document.getElementById("checkbox-error").textContent = "";
+    document.getElementById("email-error").textContent = "";
+    document.getElementById("radio-error").textContent = "";
+    let hasError = false;
+    let alertMessages = [];
+    const username = document.getElementById("username").value.trim();
+    if (!nameValid(username)) {
+      document.getElementById("username-error").textContent = "Please enter a valid name (letters only).";
+      document.getElementById("username").value = "";
+      document.getElementById("username").focus();
+      hasError = true;
+      alertMessages.push("• Name: letters only.");
+    }
+    const address = document.getElementById("street-address").value.trim();
+    if (!addressValid(address)) {
+      document.getElementById("address-error").textContent = "Please enter a valid street address (letters, numbers, spaces, commas, apostrophes, hyphens only).";
+      document.getElementById("street-address").value = "";
+      if (!hasError) document.getElementById("street-address").focus();
+      hasError = true;
+      alertMessages.push("• Address: letters, numbers, spaces, commas, apostrophes, hyphens only.");
+    }
+    const checkboxes = document.querySelectorAll('input[name="campus"]:checked');
+    if (checkboxes.length < 2) {
+      document.getElementById("checkbox-error").textContent = "Please select at least 2 options.";
+      document.querySelectorAll('input[name="campus"]').forEach(cb => cb.checked = false);
+      if (!hasError) document.querySelector('input[name="campus"]').focus();
+      hasError = true;
+      alertMessages.push("• Campus: select at least 2 options.");
+    }
+    const emailInput = document.getElementById("email");
+    if (emailInput.value.trim() !== "" && emailInput.validity.typeMismatch) {
+      document.getElementById("email-error").textContent = "Please enter a valid email address.";
+      emailInput.value = "";
+      if (!hasError) emailInput.focus();
+      hasError = true;
+      alertMessages.push("• Email: invalid format.");
+    }
+    const radioSelected = document.querySelector('input[name="interest_source"]:checked');
+    if (!radioSelected) {
+      document.getElementById("radio-error").textContent = "Please select an option.";
+      document.querySelectorAll('input[name="interest_source"]').forEach(r => r.checked = false);
+      if (!hasError) document.querySelector('input[name="interest_source"]').focus();
+      hasError = true;
+      alertMessages.push("• How did you become interested: select an option.");
+    }
+    if (hasError) {
+      alert("Please fix the errors below:\n\n" + alertMessages.join("\n"));
+      return false;
+    }
+    return true;
+  }
+
+  // Function to reset the form: clears all input fields and resets validation states
+  function handleclickReset(){
+    document.getElementById("form").reset();
+    document.getElementById("username-error").textContent = "";
+    document.getElementById("address-error").textContent = "";
+    document.getElementById("checkbox-error").textContent = "";
+    document.getElementById("email-error").textContent = "";
+    document.getElementById("radio-error").textContent = "";
+  }
+
+  var zipValid = false; // Track zipcode validation status
+
+  function populateFromZIPCode(zip){
+  // Show loading message
+    document.getElementById('populateFromZIPCode').innerHTML = "Checking zip...";
+    
+    // Use Axios to retrieve the JSON file
+    axios.get('zipcodes.json')
+      .then(response => {
+        // Search for the zipcode in the JSON data
+        const zipcodeData = response.data.zipcodes.find(item => item.zip === zip);
+        
+        if (zipcodeData) {
+          // Valid zipcode - populate city and state
+          zipValid = true;
+          document.getElementById('populateFromZIPCode').innerHTML = '';
+          document.getElementById('city').innerHTML = zipcodeData.city;
+          document.getElementById('state').innerHTML = zipcodeData.state;
+        } else {
+          // Invalid zipcode
+          zipValid = false;
+          document.getElementById('populateFromZIPCode').innerHTML = "Invalid zip";
+          document.getElementById('city').innerHTML = '';
+          document.getElementById('state').innerHTML = '';
+        }
+      })
+      .catch(error => {
+        zipValid = false;
+        document.getElementById('populateFromZIPCode').innerHTML = "Error loading zipcodes";
+        document.getElementById('city').innerHTML = '';
+        document.getElementById('state').innerHTML = '';
+        console.error('Error:', error);
+      });
+  }
+
+  // var webServiceUrl = '/AddressBookWebService/AddressService.asmx';
+
+  // function callWebService(method, paramString, callBack){
+  //   // build request URL string
+  //   var requestUrl = webServiceUrl + "/" + method;
+  //   var params = JSON.parse(paramString);
+
+  //   // [
+  //   //   {"param": "name", "value": "John Doe"},
+  //   //   {"param": "email", "value": "john@example.com"},
+  //   //   {"param": "phone", "value": "703-555-1234"}
+  //   // ]
+
+  //   // build para string to add to the URL
+  //   for(var i = 0; i < params.length; i++){
+  //     //Check if it the 1st parameter and builds accordingly
+  //     if(i == 0){
+  //       requestUrl = requestUrl + "?" + params[i].param + '=' + params[i].value; // Add 1st ele to url
+  //     }
+  //     else{
+  //        requestUrl = requestUrl + "&" + params[i].param + '=' + params[i].value;
+  //     }
+  //   }
+
+  //   // Try to send a async request
+  //   try{
+  //     var asyncRequest = new XMLHttpRequest(); // create request
+
+  //     //Set up callback function and store it
+  //     asyncRequest.onreadystatechange = function(){
+  //       callBack(asyncRequest);
+  //     }
+
+  //     // Open and send the request
+  //     asyncRequest.open("GET", requestUrl, true);
+  //     asyncRequest.send();
+
+  //   }
+  //   catch(exception){
+  //     alert('Request Failed')
+  //   }
+  // }
+
+  // // Get city and state that's generated by zipcode
+  // function showCityState(asyncRequest){
+  //   // Display message while req is processed
+  //   document.getElementById('populateFromZIPCode').innerHTML = "Checking zip...";
+
+  //   // If request successful
+  //   if (asyncRequest.readyState == 4){
+  //     if (asyncRequest.status == 200){
+  //       // Convert JSON string into object
+  //       var data = JSON.parse(asyncRequest.responseText);
+
+  //       // update zip code validity tracker and show city and state
+  //       if (data.validity == 'valid'){
+  //         zipValid = true;
+
+  //         // Displaying the city and state
+  //         document.getElementById('populateFromZIPCode').innerHTML = '';
+  //         document.getElementById('city').innerHTML = data.city;
+  //         document.getElementById('state').innerHTML = data.state;
+  //       }
+  //       else{
+  //         zipValid = false;
+  //         document.getElementById('populateFromZIPCode').innerHTML = data.ErrorText;
+
+  //         // clear city and state values if they exist
+  //         document.getElementById('city').innerHTML = '';
+  //         document.getElementById('state').innerHTML = '';
+  //       }
+  //     }
+  //     else if (asyncRequest.status == 500){
+  //       document.getElementById('populateFromZIPCode').innerHTML = "Zip validation service not available";
+  //     }
+  //   }
+  // }
+
+  // function submitSurvey(){
+  //   if(handleValidation() == false) return false;
+
+  //   // Later: Use Fetch API or Axios to retreive .json from the input file
+  // }
+  
+
+</script>
+
+
+</body>
+</html>

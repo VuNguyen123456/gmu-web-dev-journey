@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>W3.CSS Template</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata">
+<style>
+body, html {
+  height: 100%;
+  font-family: "Inconsolata", sans-serif;
+}
+
+.bgimg {
+  background-position: center;
+  background-size: cover;
+  background-image: url("headshot.jpg");
+  min-height: 75%;
+}
+
+/* 1. projects-tabs */
+.projects-tabs { display: flex; background: #667eea; border-radius: 8px 8px 0 0; }
+.projects-tabs a { flex: 1; padding: 16px; color: #fff; text-align: center; text-decoration: none; font-weight: 600; cursor: pointer; }
+.projects-tabs a:hover, .projects-tabs a.active { background: rgba(255,255,255,.2); }
+
+/* 2. project-panel */
+.project-panel { display: none; padding: 24px; background: #fff; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 8px 8px; }
+.project-panel.show { display: block !important; }
+
+
+.about-intro {
+  font-size: 1.1em;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #444;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Links (sit on top) -->
+<div class="w3-top">
+  <div class="w3-row w3-padding w3-black">
+    <div class="w3-col s3">
+      <a href="#" class="w3-button w3-block w3-black">HOME</a>
+    </div>
+    <div class="w3-col s3">
+      <a href="#about" class="w3-button w3-block w3-black">ABOUT</a>
+    </div>
+    <div class="w3-col s3">
+      <a href="#projects" class="w3-button w3-block w3-black">PROJECTS</a>
+    </div>
+    <div class="w3-col s3">
+      <a href="csdep.html" class="w3-button w3-block w3-black">CS DEPT</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header with image -->
+<header class="bgimg w3-display-container w3-grayscale-min" id="home">
+  <div class="w3-display-middle w3-center">
+    <span class="w3-text-white" style="font-size:90px;font-weight:bold;">VU NGUYEN</span>
+  </div>
+</header>
+
+<!-- Add a background color and large text to the whole page -->
+<div class="w3-sand w3-grayscale w3-large">
+
+<!-- About Container -->
+<div class="w3-container" id="about">
+  <div class="w3-content" style="max-width:700px">
+    <h5 class="w3-center w3-padding-64"><span class="w3-tag w3-wide">ABOUT ME</span></h5>
+    
+    <div class="about-intro">
+      <p><strong>Hey, I'm Vu 👋</strong></p>
+      <p>What drives me most isn't just the code, it's about who it enables and the people behind it: the teamwork, shared curiosity, and the process of turning ideas into something that works.</p>
+      <h4>🌊 Calm in the Chaos, Focused in the Code</h4>
+      <p>When things get stressful, I'm usually the one helping everyone take a breath. Whether it's a last-minute group project or a problem no one saw coming, I step in to calm the energy, get people talking, and map out what needs to happen next. That steady mindset helps turn confusion into action.</p>
+      <h4>🤝 Connector at Heart</h4>
+      <p>I've always believed great work happens when everyone's voice is heard. Whether leading Agile sprints at 22nd Century Technologies or collaborating with peers in class, I naturally step into the role of the connector, making sure communication flows and ideas come together.</p>
+      <h4>⚙️ Driven by Curiosity and Craft</h4>
+      <p>My interests live at the intersection of software development, machine learning, and cybersecurity. I've built a foundation in Java, C, Python, and JavaScript — from developing a GIS-based threat analysis tool at the Commonwealth Cyber Initiative to building full-stack applications and user-focused mobile features at Hustlr Inc.</p>
+      <h4>⚡ Learning on the Fly</h4>
+      <p>I tend to notice early when a small issue could grow into something larger, a mindset that's helped me adapt quickly in both research and development settings. I bring calm focus, organization, and awareness into every challenge I take on.</p>
+      <h4>💬 What I Value</h4>
+      <p>Collaboration, learning, and meaningful impact. My work feels most rewarding when I can help others grow alongside me, whether that's improving a product, a process, or a team's dynamic.</p>
+      <h4>🚀 Where I'm Headed</h4>
+      <p>I'm seeking an internship or early-career opportunity in software development, machine learning, or cybersecurity, a space where curiosity meets collaboration. If you're building something innovative and meaningful, I'd love to connect. 🤝</p>
+      <p>🔧 Engineer Who Builds Things That Don't Break | ☁️ Scalable Systems & Cloud | 🤖 AI-Curious | 🎮 Pokémon Trainer in Tech | 🚀 Always Learning, Always Shipping</p>
+      <p>"Bad people is the villain not villian"</p>
+      <p>— Vu Nguyen</p>
+    </div>
+
+    
+    <div style="margin-top:30px;padding:20px;background:#f5f5f5;border-radius:8px;">
+      <p style="margin-bottom:10px;"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/vu-nguyen-in/" target="_blank" rel="noopener noreferrer" style="color:#0077b5;text-decoration:none;font-weight:500;">View my LinkedIn profile →</a></p>
+      <p style="margin-bottom:0;"><strong>GitHub:</strong> <a href="https://github.com/VuNguyen123456" target="_blank" rel="noopener noreferrer" style="color:#0077b5;text-decoration:none;font-weight:500;">View my GitHub profile →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Projects Container -->
+<div class="w3-container" id="projects">
+  <div class="w3-content" style="max-width:700px">
+    <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">THE PROJECTS</span></h5>
+  
+    <div class="projects-tabs">
+      <a href="javascript:void(0)" onclick="openProject(event, 'PatriotRead')" id="tabPatriotRead" class="active">📚 PatriotRead</a>
+      <a href="javascript:void(0)" onclick="openProject(event, 'Quizly')" id="tabQuizly">🎓 Quizly</a>
+    </div>
+
+    <div id="PatriotRead" class="project-panel show">
+      <h3>PatriotRead — 🏆 1st Place Winner</h3>
+      <p><em>AI-Powered Accessibility Browser Extension | AWS Lambda, Azure OpenAI, Azure Speech Services, Python</em></p>
+      <p><strong>🎯 Project Overview:</strong> Collaborated with a 4-person team to design and deploy an AI-powered browser extension that democratizes web accessibility for students with ADHD, dyslexia, and visual impairments, transforming any webpage into customizable formats and enabling universal web access without requiring website-specific modifications.</p>
+      <p><strong>⚙️ Backend Architecture:</strong> Architected serverless backend on AWS Lambda with API Gateway, implementing 2 RESTful endpoints (/tts, /llm) processing 4,000+ character requests through Azure OpenAI GPT-4o-mini and Azure Speech Services, achieving sub-100ms TTS response times with automatic retry logic and exponential backoff for rate limit handling.</p>
+      <p><strong>✨ Key Features:</strong> Contributed to the engineering of 5 accessibility features: real-time text-to-speech (4 speeds, 3 languages), AI summarization with text chunking and export capabilities, dynamic CSS injection for accessibility layouts (48px fonts, decluttered UI), high-contrast mode, and Salesforce note export, maintaining 99%+ availability through comprehensive error handling and graceful fallbacks.</p>
+    </div>
+
+    <div id="Quizly" class="project-panel">
+      <h3>Quizly — 🚀 Full-Stack Platform</h3>
+      <p><em>FastAPI, RESTful, React, OpenAI GPT-4o, Supabase, TypeScript</em></p>
+      <p><strong>🎯 Project Overview:</strong> Developed a full-stack AI-powered flashcard generation and study platform that transforms educational content (PDFs/text) into interactive study materials using OpenAI GPT-4o, enabling students to create, study, and reinforce learning through multiple question types and adaptive evaluation.</p>
+      <p><strong>⚙️ Backend Architecture:</strong> Architected a RESTful FastAPI backend with a team containing 30+ endpoints for PDF ingestion, AI generation, and real-time answer evaluation, using a hybrid GPT-4o + embedding-based similarity model (cosine similarity via scikit-learn) to achieve 85%+ accuracy on free-response grading with text-normalization pipelines.</p>
+      <p><strong>✨ Key Features:</strong> Engineered and reviewed four core AI features: PDF extraction with PyMuPDF and GPT-4o analysis (auto-chunking large files), flashcard generation with 3 question types and customizable difficulty (up to 50 cards per request), dual-voice podcast generation via OpenAI TTS with pydub mixing, and voice mnemonic recording using MediaRecorder API with Supabase Storage integration.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Contact/Area Container
+<div class="w3-container" id="where" style="padding-bottom:32px;">
+  <div class="w3-content" style="max-width:700px">
+    <h5 class="w3-center w3-padding-48"><span class="w3-tag w3-wide">WHERE TO FIND US</span></h5>
+    <p>Find us at some address at some place.</p>
+    <img src="/w3images/map.jpg" class="w3-image" style="width:100%">
+    <p><span class="w3-tag">FYI!</span> We offer full-service catering for any event, large or small. We understand your needs and we will cater the food to satisfy the biggerst criteria of them all, both look and taste.</p>
+    <p><strong>Reserve</strong> a table, ask for today's special or just send us a message:</p>
+    <form action="/action_page.php" target="_blank">
+      <p><input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Name" required name="Name"></p>
+      <p><input class="w3-input w3-padding-16 w3-border" type="number" placeholder="How many people" required name="People"></p>
+      <p><input class="w3-input w3-padding-16 w3-border" type="datetime-local" placeholder="Date and time" required name="date" value="2020-11-16T20:00"></p>
+      <p><input class="w3-input w3-padding-16 w3-border" type="text" placeholder="Message \ Special requirements" required name="Message"></p>
+      <p><button class="w3-button w3-black" type="submit">SEND MESSAGE</button></p>
+    </form>
+  </div>
+</div> -->
+
+<!-- End page content -->
+</div>
+
+<!-- Footer -->
+<footer class="w3-center w3-light-grey w3-padding-48 w3-large">
+  <div style="margin-bottom: 30px;">
+    <a href="csdep.html" class="w3-button w3-black w3-padding-large w3-large" style="text-decoration: none; font-weight: bold; border-radius: 5px; transition: all 0.3s;">
+      🎓 Visit CS Department Page
+    </a>
+  </div>
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" title="W3.CSS" target="_blank" class="w3-hover-text-green">w3.css</a></p>
+</footer>
+
+<script>
+function openProject(evt, panelId) {
+  var panels = document.querySelectorAll(".project-panel");
+  var tabs = document.querySelectorAll(".projects-tabs a");
+  panels.forEach(function(p) { p.classList.remove("show"); });
+  tabs.forEach(function(t) { t.classList.remove("active"); });
+  document.getElementById(panelId).classList.add("show");
+  evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>

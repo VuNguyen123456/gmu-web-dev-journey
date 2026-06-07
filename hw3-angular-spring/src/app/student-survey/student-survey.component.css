@@ -1,0 +1,65 @@
+/* Vu Nguyen (NetID: vnguy7, Gnumber: G01390056).
+   Styles for the student survey form layout and submit/update message UI. */
+/* Intentionally left minimal.
+   Shared GMU theme styles are now in src/styles.css */
+
+.submit-message {
+  border-radius: 6px;
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+}
+
+.submit-message--success {
+  background: #e8f5e9;
+  border: 1px solid #66bb6a;
+  color: #1b5e20;
+}
+
+.submit-message--error {
+  background: #ffebee;
+  border: 1px solid #ef5350;
+  color: #b71c1c;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.form-btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 120px;
+  padding: 9px 16px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.form-btn:active {
+  transform: translateY(1px);
+}
+
+.form-btn--primary {
+  background: #006633;
+  border-color: #006633;
+  color: #ffffff;
+}
+
+.form-btn--primary:hover {
+  background: #005227;
+  border-color: #005227;
+}
+
+.form-btn--secondary {
+  background: #ffcc00;
+  border-color: #e0b000;
+  color: #333333;
+}
+
+.form-btn--secondary:hover {
+  background: #f0bf00;
+}

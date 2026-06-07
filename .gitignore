@@ -1,0 +1,65 @@
+# =============================================================================
+# SWE 642 monorepo — keep source code, skip build output & submission artifacts
+# =============================================================================
+
+# --- Folders that are not part of the published repo ---
+extra-credit/
+**/submit folder/
+
+# Cursor / IDE tooling hooks (not coursework)
+**/.github/java-upgrade/
+
+# --- Submission & large artifacts ---
+*.zip
+*.pdf
+VIDEO LINK.txt
+VIDEO_LINK.txt
+
+# --- Secrets & credentials ---
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+
+# --- Node (Angular / Vue) ---
+node_modules/
+dist/
+.angular/cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Java / Maven / Spring Boot ---
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.class
+*.iws
+*.iml
+*.ipr
+
+# --- Python / FastAPI ---
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Local databases ---
+*.db
+
+# --- IDE & OS ---
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>W3.CSS Template</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+/* Setting Arial as the default font for everything*/
+body,h1,h2,h3,h4,h5,h6 {font-family: Arial, Helvetica, sans-serif}
+
+
+/* Makes scrolling smooth when you click anchor links*/
+html {
+  scroll-behavior: smooth;
+}
+
+/* Basic page setup: full height, nice spacing, light gray background, and a subtle fade-in when the page loads */
+body, html {
+  height: 100%;
+  line-height: 1.8;
+  background-color: #f5f5f5; /* Light gray background */
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* The fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* All h1 headings get that classic GMU green color */
+h1 {
+  color: #006633;
+}
+
+/* h3 headings get GMU green too, plus a nice yellow underline border. The inline-block makes the border only as wide as the text */
+h3 {
+  color: #006633;
+  border-bottom: 2px solid #FFCC33;
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+/* The big header box at the top */
+.heading-box {
+  border: 5px solid #006633;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 90%;
+  background-color: white;
+  text-align: center;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Custom GMU style class */
+.gmu-style {
+  color: #006633;
+  font-weight: 600;
+  border-left: 4px solid #FFCC33;
+  padding-left: 15px;
+  background-color: rgba(255, 204, 51, 0.1);
+  padding: 10px 15px;
+  margin: 10px 0;
+}
+
+/* Popup overlay: hidden by default, covers the whole screen with a semi-transparent dark background when shown */
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 10;
+}
+/* When a popup is targeted, show it */
+.popup:target {
+  display: block;
+}
+/* The actual popup content box */
+.popup-content {
+  background: #fff;
+  width: 70%;
+  max-width: 800px;
+  max-height: 90vh;
+  margin: 5% auto;
+  padding: 24px;
+  border-radius: 8px;
+  overflow-y: auto;
+  position: relative;
+}
+/* The X close button - floats to the right, nice and big so it's easy to click */
+.close {
+  float: right;
+  font-size: 24px;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* All links get GMU green color and a smooth transition for hover effects */
+a {
+  color: #006633;
+  transition: all 0.3s ease;
+}
+
+/* When you hover over a link, it gets darker green, a yellow background highlight, and some padding for a nice interactive feel */
+a:hover {
+  color: #004d26;
+  background-color: rgba(255, 204, 51, 0.2);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div id="top" class="heading-box" style="margin-top: 20px;">
+  <h1>George Mason University - Computer Science Department</h1>
+</div>
+
+<!-- About Section -->
+<div class="w3-container" style="padding:128px 16px" id="about">
+  <h3 class="w3-center">ABOUT THE DEPARTMENT</h3>
+  <p class="w3-center w3-large">Why Study Computer Science at Mason?</p>
+  <p class="w3-center gmu-style" style="max-width: 800px; margin: 20px auto;">Join one of the largest and fastest-growing computer science departments in Virginia, committed to preparing students for leadership in a digital-first world.</p>
+  <!-- GMU Campus Images -->
+  <div class="w3-row-padding" style="margin-top:48px">
+    <div class="w3-half">
+      <img src="mason pond spring.jpg" alt="Mason Pond Spring" style="width:100%; border-radius:8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    </div>
+    <div class="w3-half">
+      <img src="Rock Creek.jpg" alt="Rock Creek" style="width:100%; border-radius:8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+    </div>
+  </div>
+  <div class="w3-row-padding" style="margin-top:64px">
+    <div class="w3-half">
+      <i class="fa fa-graduation-cap w3-margin-bottom w3-jumbo w3-center" style="color: #FFCC33;"></i>
+      <p class="w3-large"><strong>Academic Excellence & Pathways</strong></p>
+      <p>The Department of Computer Science at George Mason University combines academic excellence with real-world relevance. As one of the largest and fastest-growing computer science departments in Virginia, we are committed to preparing students for leadership in a digital-first world.</p>
+      <p>Our ABET-accredited undergraduate programs build a strong foundation in computing with specialized concentrations including Artificial Intelligence (AI), Computer Game Design, Linguistics, Bioinformatics, and Technology Policy. These programs provide the flexibility and depth needed to thrive in today's technology landscape.</p>
+      <p>For graduate students, we offer advanced programs designed to prepare you for high-demand careers in cutting-edge fields. Our PhD in Computer Science provides rigorous training and opportunities to contribute new knowledge for those pursuing research or academic leadership.</p>
+      <p>Study at the heart of it all on George Mason's Fairfax Campus, the central hub for computer science students, featuring top-tier facilities and over 20 cutting-edge research labs where theory meets practice.</p>
+    </div>
+    <div class="w3-half">
+      <i class="fa fa-flask w3-margin-bottom w3-jumbo w3-center" style="color: #FFCC33;"></i>
+      <p class="w3-large"><strong>Outstanding Faculty & Research</strong></p>
+      <p>Our faculty are internationally recognized for their research contributions and real-world impact. With over 80 full-time faculty members and substantial research funding from leading agencies such as the NSF, NIH, DARPA, and industry partners, students have the opportunity to engage directly in projects shaping the future of technology.</p>
+      <p>Research areas span algorithms and theory, artificial intelligence and machine learning, systems and networks, cybersecurity, and interdisciplinary applications of computing. This breadth ensures that whether your interests lie in theoretical foundations or applied innovation, you'll find a community of scholars working at the forefront of the field.</p>
+    </div>
+  </div>
+  
+  <div class="w3-row-padding" style="margin-top:48px">
+    <div class="w3-half">
+      <i class="fa fa-briefcase w3-margin-bottom w3-jumbo w3-center" style="color: #FFCC33;"></i>
+      <p class="w3-large"><strong>Career Outcomes</strong></p>
+      <p>Computer science graduates from George Mason are highly sought after in today's competitive job market. Our unique location and strong industry connections translate into exceptional career opportunities for our students.</p>
+      <p>A degree from our department can lead to roles such as Software Engineer, Data Scientist, Cybersecurity Specialist, Artificial Intelligence/Machine Learning Engineer, Cloud Computing Engineer, Systems Architect, and UX/UI Designer or Researcher. Our graduates work at leading technology companies, government agencies, startups, and research institutions worldwide.</p>
+    </div>
+    <div class="w3-half">
+      <i class="fa fa-map-marker w3-margin-bottom w3-jumbo w3-center" style="color: #FFCC33;"></i>
+      <p class="w3-large"><strong>Opportune Location</strong></p>
+      <p>Located in Fairfax, a Washington, D.C. suburb in Northern Virginia, George Mason University is at the center of one of the nation's largest technology corridors. The CS department benefits from close proximity to major U.S. funding and government agencies, as well as leading technology and consulting firms.</p>
+      <p>Our neighbors include Amazon, Boeing, Lockheed Martin, Raytheon, Northrop Grumman, Accenture, Booz Allen Hamilton, and Mitre. This unique location gives students and faculty unparalleled access to internships, research partnerships, collaborative funding, networking, and career opportunities—making Mason an ideal launchpad for future innovators in technology.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Graduate Programs Section -->
+<div class="w3-container w3-light-grey" style="padding:128px 16px; border-top: 4px solid #FFCC33;" id="programs">
+  <h3 class="w3-center">GRADUATE PROGRAMS</h3>
+  <p class="w3-center w3-large">Explore Our Comprehensive Range of Master's Degrees</p>
+
+  <div class="w3-row-padding" style="margin-top:64px">
+
+    <!-- Business & Technology -->
+    <div class="w3-third">
+      <h4>Business & Technology</h4>
+      <ul class="w3-ul">
+        <li><a href="#ait-ms">Applied Information Technology, MS</a></li>
+        <li><a href="#ba-ms">Business Analytics, MS</a></li>
+        <li><a href="#ce-ms">Computer Engineering, MS</a></li>
+        <li><a href="#cs-ms">Computer Science, MS</a></li>
+        <li><a href="#cyse-ms">Cyber Security Engineering, MS</a></li>
+        <li><a href="#dae-ms">Data Analytics Engineering, MS</a></li>
+        <li><a href="#df-ms">Digital Forensics, MS</a></li>
+        <li><a href="#fin-ms">Finance, MS</a></li>
+        <li><a href="#iscs-ms">Information Systems, MS (CS)</a></li>
+        <li><a href="#isist-ms">Information Systems, MS (IST)</a></li>
+        <li><a href="#mgmt-ms">Management, MS</a></li>
+        <li><a href="#or-ms">Operations Research, MS</a></li>
+        <li><a href="#red-ms">Real Estate Development, MS</a></li>
+        <li><a href="#swe-ms">Software Engineering, MS</a></li>
+        <li><a href="#tax-ms">Taxation, MS</a></li>
+        <li><a href="#tm-ms">Technology Management, MS</a></li>
+        <li><a href="#tele-ms">Telecommunications, MS</a></li>
+      </ul>
+
+      <h4 style="margin-top:32px">Engineering & Physical Sciences</h4>
+      <ul class="w3-ul">
+        <li><a href="#phys-ms">Applied & Engineering Physics, MS</a></li>
+        <li><a href="#bioeng-ms">Bioengineering, MS</a></li>
+        <li><a href="#chem-ms">Chemistry, MS</a></li>
+        <li><a href="#civil-ms">Civil & Infrastructure Engineering, MS</a></li>
+        <li><a href="#climate-ms">Climate Science, MS</a></li>
+        <li><a href="#comp-ms">Computational Science, MS</a></li>
+        <li><a href="#ees-aoes-ms">Earth Systems Science, MS (AOES)</a></li>
+        <li><a href="#ees-ggs-ms">Earth Systems Science, MS (GGS)</a></li>
+        <li><a href="#ee-ms">Electrical Engineering, MS</a></li>
+        <li><a href="#env-ms">Environmental Science & Policy, MS</a></li>
+        <li><a href="#math-ms">Mathematics, MS</a></li>
+        <li><a href="#stat-ms">Statistical Science, MS</a></li>
+        <li><a href="#sys-ms">Systems Engineering, MS</a></li>
+      </ul>
+    </div>
+
+    <!-- Health & Life Sciences -->
+    <div class="w3-third">
+      <h4>Health & Life Sciences</h4>
+      <ul class="w3-ul">
+        <li><a href="#ath-ms">Athletic Training, MS</a></li>
+        <li><a href="#bioD-ms">Biodefense, MS</a></li>
+        <li><a href="#bioComp-ms">Bioinformatics & Computational Biology, MS</a></li>
+        <li><a href="#bioMgmt-ms">Bioinformatics Management, MS</a></li>
+        <li><a href="#bio-ms">Biology, MS</a></li>
+        <li><a href="#biostat-ms">Biostatistics, MS</a></li>
+        <li><a href="#forensic-ms">Forensic Science, MS</a></li>
+        <li><a href="#globalH-ms">Global Health, MS</a></li>
+        <li><a href="#healthInf-ms">Health Informatics, MS</a></li>
+        <li><a href="#kine-ms">Kinesiology, MS</a></li>
+        <li><a href="#nutri-ms">Nutrition, MS</a></li>
+        <li><a href="#sport-ms">Sport & Recreation Studies, MS</a></li>
+      </ul>
+
+      <h4 style="margin-top:32px">Education (MS Only)</h4>
+      <ul class="w3-ul">
+        <li><a href="#edpsy-ms">Educational Psychology, MS</a></li>
+        <li><a href="#ldt-ms">Learning Design & Technology, MS</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Sciences -->
+    <div class="w3-third">
+      <h4>Social Sciences</h4>
+      <ul class="w3-ul">
+        <li><a href="#car-ms">Conflict Analysis & Resolution, MS</a></li>
+        <li><a href="#cj-ms">Criminal Justice, MS</a></li>
+        <li><a href="#geo-ms">Geographic & Cartographic Sciences, MS</a></li>
+        <li><a href="#geoint-ms">Geoinformatics & Geospatial Intelligence, MS</a></li>
+      </ul>
+
+      <h4 style="margin-top:32px">Specialized Programs</h4>
+      <ul class="w3-ul">
+        <li><a href="#ai-ms">Artificial Intelligence, MS</a></li>
+        <li><a href="#odkm-ms">Organization Development & Knowledge Management, MS</a></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= MS PROGRAM POPUPS ================= -->
+
+<!-- BUSINESS & TECHNOLOGY -->
+
+<div id="ait-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Applied Information Technology, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><th>Course Number</th><th>Course Name</th></tr>
+<tr><td>AIT 580</td><td>IT Project Management</td></tr>
+<tr><td>AIT 620</td><td>Systems Analysis and Design</td></tr>
+<tr><td>AIT 640</td><td>Enterprise Architecture</td></tr>
+</table></div></div>
+
+<div id="ba-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Business Analytics, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>BANA 500</td><td>Business Analytics Foundations</td></tr>
+<tr><td>BANA 620</td><td>Predictive Analytics</td></tr>
+<tr><td>BANA 690</td><td>Data-Driven Decision Making</td></tr>
+</table></div></div>
+
+<div id="ce-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Computer Engineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>ECE 501</td><td>Advanced Computer Architecture</td></tr>
+<tr><td>ECE 521</td><td>Embedded Systems</td></tr>
+<tr><td>ECE 545</td><td>Digital System Design</td></tr>
+</table></div></div>
+
+<div id="cs-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Computer Science, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CS 530</td><td>Mathematical Foundations of CS</td></tr>
+<tr><td>CS 550</td><td>Database Systems</td></tr>
+<tr><td>CS 583</td><td>Analysis of Algorithms</td></tr>
+</table></div></div>
+
+<div id="cyse-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Cyber Security Engineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CYSE 500</td><td>Cyber Security Engineering</td></tr>
+<tr><td>CYSE 545</td><td>Embedded Systems Security</td></tr>
+<tr><td>CYSE 570</td><td>Network Security</td></tr>
+</table></div></div>
+
+<div id="dae-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Data Analytics Engineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>DAEN 500</td><td>Analytics Fundamentals</td></tr>
+<tr><td>DAEN 690</td><td>Big Data Analytics</td></tr>
+<tr><td>DAEN 698</td><td>Capstone Project</td></tr>
+</table></div></div>
+
+<div id="df-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Digital Forensics, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>DFOR 510</td><td>Digital Forensics Fundamentals</td></tr>
+<tr><td>DFOR 520</td><td>Network Forensics</td></tr>
+<tr><td>DFOR 610</td><td>Cyber Crime Investigation</td></tr>
+</table></div></div>
+
+<div id="fin-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Finance, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>FNAN 500</td><td>Financial Analysis</td></tr>
+<tr><td>FNAN 610</td><td>Corporate Finance</td></tr>
+<tr><td>FNAN 640</td><td>Investment Management</td></tr>
+</table></div></div>
+
+<div id="iscs-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Information Systems, MS (CS)</h3>
+<table class="w3-table w3-bordered">
+<tr><td>INFS 612</td><td>Information Systems Analysis</td></tr>
+<tr><td>INFS 622</td><td>Database Management</td></tr>
+<tr><td>INFS 740</td><td>Secure Information Systems</td></tr>
+</table></div></div>
+
+<div id="isist-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Information Systems, MS (IST)</h3>
+<table class="w3-table w3-bordered">
+<tr><td>INFS 580</td><td>Information Systems Strategy</td></tr>
+<tr><td>INFS 611</td><td>Systems Modeling</td></tr>
+<tr><td>INFS 672</td><td>Cloud Computing</td></tr>
+</table></div></div>
+
+<div id="mgmt-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Management, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>MGMT 500</td><td>Organizational Behavior</td></tr>
+<tr><td>MGMT 610</td><td>Strategic Management</td></tr>
+<tr><td>MGMT 690</td><td>Leadership Analytics</td></tr>
+</table></div></div>
+
+<div id="or-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Operations Research, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>OR 541</td><td>Linear Programming</td></tr>
+<tr><td>OR 542</td><td>Stochastic Models</td></tr>
+<tr><td>OR 651</td><td>Simulation Modeling</td></tr>
+</table></div></div>
+
+<div id="red-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Real Estate Development, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>REDE 500</td><td>Real Estate Finance</td></tr>
+<tr><td>REDE 610</td><td>Urban Development</td></tr>
+<tr><td>REDE 650</td><td>Real Estate Law</td></tr>
+</table></div></div>
+
+<div id="swe-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Software Engineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>SWE 619</td><td>OO Software Specification</td></tr>
+<tr><td>SWE 621</td><td>Software Architecture</td></tr>
+<tr><td>SWE 632</td><td>User Interface Design</td></tr>
+</table></div></div>
+
+<div id="tax-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Taxation, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>TAX 500</td><td>Federal Taxation</td></tr>
+<tr><td>TAX 610</td><td>Corporate Tax Strategy</td></tr>
+<tr><td>TAX 640</td><td>International Taxation</td></tr>
+</table></div></div>
+
+<div id="tm-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Technology Management, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>TMGT 500</td><td>Technology Strategy</td></tr>
+<tr><td>TMGT 620</td><td>Innovation Management</td></tr>
+<tr><td>TMGT 690</td><td>Technology Leadership</td></tr>
+</table></div></div>
+
+<div id="tele-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Telecommunications, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>TCOM 510</td><td>Telecommunications Systems</td></tr>
+<tr><td>TCOM 540</td><td>Wireless Networks</td></tr>
+<tr><td>TCOM 610</td><td>Network Architecture</td></tr>
+</table></div></div>
+
+<!-- ENGINEERING & SCIENCES -->
+
+<div id="math-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Mathematics, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>MATH 600</td><td>Real Analysis</td></tr>
+<tr><td>MATH 621</td><td>Abstract Algebra</td></tr>
+<tr><td>MATH 690</td><td>Numerical Methods</td></tr>
+</table></div></div>
+
+<div id="stat-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Statistical Science, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>STAT 515</td><td>Applied Statistics</td></tr>
+<tr><td>STAT 550</td><td>Regression Analysis</td></tr>
+<tr><td>STAT 665</td><td>Statistical Computing</td></tr>
+</table></div></div>
+
+<div id="sys-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Systems Engineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>SYST 505</td><td>Systems Engineering Principles</td></tr>
+<tr><td>SYST 520</td><td>Systems Modeling</td></tr>
+<tr><td>SYST 560</td><td>Lifecycle Management</td></tr>
+</table></div></div>
+
+<!-- HEALTH, SOCIAL, SPECIALIZED -->
+
+<div id="car-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Conflict Analysis & Resolution, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CONF 501</td><td>Conflict Theory</td></tr>
+<tr><td>CONF 610</td><td>Negotiation & Mediation</td></tr>
+<tr><td>CONF 690</td><td>Applied Conflict Resolution</td></tr>
+</table></div></div>
+
+<div id="cj-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Criminal Justice, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CJ 500</td><td>Criminal Justice Policy</td></tr>
+<tr><td>CJ 610</td><td>Crime Analysis</td></tr>
+<tr><td>CJ 690</td><td>Justice Administration</td></tr>
+</table></div></div>
+
+<div id="ai-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Artificial Intelligence, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CS 580</td><td>Artificial Intelligence</td></tr>
+<tr><td>CS 584</td><td>Machine Learning</td></tr>
+<tr><td>CS 588</td><td>Natural Language Processing</td></tr>
+</table></div></div>
+
+<div id="odkm-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Organization Development & Knowledge Management, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>ODKM 500</td><td>Organizational Development</td></tr>
+<tr><td>ODKM 620</td><td>Knowledge Management Systems</td></tr>
+<tr><td>ODKM 690</td><td>Change Management</td></tr>
+</table></div></div>
+<!-- ========== ENGINEERING & PHYSICAL SCIENCES (MISSING) ========== -->
+
+<div id="phys-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Applied & Engineering Physics, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>PHYS 505</td><td>Advanced Classical Mechanics</td></tr>
+<tr><td>PHYS 521</td><td>Solid State Physics</td></tr>
+<tr><td>PHYS 690</td><td>Applied Physics Research</td></tr>
+</table></div></div>
+
+<div id="bioeng-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Bioengineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>BENG 500</td><td>Bioengineering Fundamentals</td></tr>
+<tr><td>BENG 520</td><td>Biomedical Systems</td></tr>
+<tr><td>BENG 690</td><td>Bioengineering Design Project</td></tr>
+</table></div></div>
+
+<div id="chem-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Chemistry, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CHEM 501</td><td>Advanced Organic Chemistry</td></tr>
+<tr><td>CHEM 510</td><td>Physical Chemistry</td></tr>
+<tr><td>CHEM 690</td><td>Chemical Research Methods</td></tr>
+</table></div></div>
+
+<div id="civil-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Civil & Infrastructure Engineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CIVE 505</td><td>Infrastructure Systems</td></tr>
+<tr><td>CIVE 540</td><td>Structural Engineering</td></tr>
+<tr><td>CIVE 690</td><td>Transportation Systems</td></tr>
+</table></div></div>
+
+<div id="climate-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Climate Science, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>CLIM 500</td><td>Climate System Science</td></tr>
+<tr><td>CLIM 530</td><td>Atmospheric Dynamics</td></tr>
+<tr><td>CLIM 690</td><td>Climate Modeling</td></tr>
+</table></div></div>
+
+<div id="comp-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Computational Science, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>COMP 501</td><td>Scientific Computing</td></tr>
+<tr><td>COMP 550</td><td>Numerical Methods</td></tr>
+<tr><td>COMP 690</td><td>Computational Modeling</td></tr>
+</table></div></div>
+
+<div id="ees-aoes-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Earth Systems Science, MS (AOES)</h3>
+<table class="w3-table w3-bordered">
+<tr><td>AOES 501</td><td>Atmospheric Processes</td></tr>
+<tr><td>AOES 520</td><td>Climate Dynamics</td></tr>
+<tr><td>AOES 690</td><td>Earth Systems Research</td></tr>
+</table></div></div>
+
+<div id="ees-ggs-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Earth Systems Science, MS (GGS)</h3>
+<table class="w3-table w3-bordered">
+<tr><td>GGS 501</td><td>Earth Surface Processes</td></tr>
+<tr><td>GGS 530</td><td>Geospatial Analysis</td></tr>
+<tr><td>GGS 690</td><td>Earth Systems Capstone</td></tr>
+</table></div></div>
+
+<div id="ee-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Electrical Engineering, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>ECE 521</td><td>Advanced Circuits</td></tr>
+<tr><td>ECE 555</td><td>Digital Signal Processing</td></tr>
+<tr><td>ECE 690</td><td>Electrical Systems Design</td></tr>
+</table></div></div>
+
+<div id="env-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Environmental Science & Policy, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>EVPP 501</td><td>Environmental Policy Analysis</td></tr>
+<tr><td>EVPP 540</td><td>Sustainability Science</td></tr>
+<tr><td>EVPP 690</td><td>Environmental Capstone</td></tr>
+</table></div></div>
+
+<!-- ========== HEALTH & LIFE SCIENCES ========== -->
+
+<div id="ath-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Athletic Training, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>ATEP 500</td><td>Injury Prevention</td></tr>
+<tr><td>ATEP 530</td><td>Clinical Assessment</td></tr>
+<tr><td>ATEP 690</td><td>Advanced Athletic Training</td></tr>
+</table></div></div>
+
+<div id="bioD-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Biodefense, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>BIOD 500</td><td>Biodefense Fundamentals</td></tr>
+<tr><td>BIOD 530</td><td>Emerging Infectious Diseases</td></tr>
+<tr><td>BIOD 690</td><td>Biodefense Policy & Response</td></tr>
+</table></div></div>
+
+<div id="bioComp-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Bioinformatics & Computational Biology, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>BIOC 500</td><td>Computational Biology</td></tr>
+<tr><td>BIOC 520</td><td>Genomic Data Analysis</td></tr>
+<tr><td>BIOC 690</td><td>Bioinformatics Capstone</td></tr>
+</table></div></div>
+
+<div id="bioMgmt-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Bioinformatics Management, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>BIOM 500</td><td>Bioinformatics Systems</td></tr>
+<tr><td>BIOM 620</td><td>Healthcare Data Management</td></tr>
+<tr><td>BIOM 690</td><td>Bioinformatics Leadership</td></tr>
+</table></div></div>
+
+<div id="bio-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Biology, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>BIOL 501</td><td>Advanced Cell Biology</td></tr>
+<tr><td>BIOL 520</td><td>Molecular Genetics</td></tr>
+<tr><td>BIOL 690</td><td>Biological Research</td></tr>
+</table></div></div>
+
+<div id="biostat-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Biostatistics, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>BIST 515</td><td>Biostatistical Methods</td></tr>
+<tr><td>BIST 550</td><td>Survival Analysis</td></tr>
+<tr><td>BIST 690</td><td>Biostatistics Applications</td></tr>
+</table></div></div>
+
+<div id="forensic-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Forensic Science, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>FRSC 500</td><td>Forensic Analysis</td></tr>
+<tr><td>FRSC 520</td><td>Crime Scene Investigation</td></tr>
+<tr><td>FRSC 690</td><td>Advanced Forensics</td></tr>
+</table></div></div>
+
+<div id="globalH-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Global Health, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>GHLH 500</td><td>Global Health Systems</td></tr>
+<tr><td>GHLH 520</td><td>Epidemiology</td></tr>
+<tr><td>GHLH 690</td><td>Global Health Capstone</td></tr>
+</table></div></div>
+
+<div id="healthInf-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Health Informatics, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>HINF 500</td><td>Healthcare Information Systems</td></tr>
+<tr><td>HINF 620</td><td>Clinical Data Analytics</td></tr>
+<tr><td>HINF 690</td><td>Health Informatics Project</td></tr>
+</table></div></div>
+
+<div id="kine-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Kinesiology, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>KINE 500</td><td>Biomechanics</td></tr>
+<tr><td>KINE 520</td><td>Exercise Physiology</td></tr>
+<tr><td>KINE 690</td><td>Human Performance Analysis</td></tr>
+</table></div></div>
+
+<div id="nutri-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Nutrition, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>NUTR 500</td><td>Human Nutrition</td></tr>
+<tr><td>NUTR 520</td><td>Clinical Nutrition</td></tr>
+<tr><td>NUTR 690</td><td>Nutrition Research</td></tr>
+</table></div></div>
+
+<div id="sport-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Sport & Recreation Studies, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>SRST 500</td><td>Sport Management</td></tr>
+<tr><td>SRST 520</td><td>Recreation Leadership</td></tr>
+<tr><td>SRST 690</td><td>Sport Studies Capstone</td></tr>
+</table></div></div>
+
+<!-- ========== EDUCATION (MS ONLY) ========== -->
+
+<div id="edpsy-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Educational Psychology, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>EDPS 500</td><td>Learning Theories</td></tr>
+<tr><td>EDPS 520</td><td>Educational Assessment</td></tr>
+<tr><td>EDPS 690</td><td>Applied Educational Research</td></tr>
+</table></div></div>
+
+<div id="ldt-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Learning Design & Technology, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>LDT 500</td><td>Instructional Design</td></tr>
+<tr><td>LDT 520</td><td>Learning Technologies</td></tr>
+<tr><td>LDT 690</td><td>Digital Learning Capstone</td></tr>
+</table></div></div>
+
+<!-- ========== SOCIAL SCIENCES ========== -->
+
+<div id="geo-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Geographic & Cartographic Sciences, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>GEOG 500</td><td>Cartographic Design</td></tr>
+<tr><td>GEOG 530</td><td>Geospatial Data Analysis</td></tr>
+<tr><td>GEOG 690</td><td>Geographic Science Capstone</td></tr>
+</table></div></div>
+
+<div id="geoint-ms" class="popup"><div class="popup-content"><a href="javascript:void(0)" class="close" onclick="closePopup(event)">&times;</a>
+<h3>Geoinformatics & Geospatial Intelligence, MS</h3>
+<table class="w3-table w3-bordered">
+<tr><td>GINT 500</td><td>Geospatial Intelligence</td></tr>
+<tr><td>GINT 520</td><td>Remote Sensing</td></tr>
+<tr><td>GINT 690</td><td>Geospatial Analytics Capstone</td></tr>
+</table></div></div>
+
+<!-- Survey Button -->
+<div class="w3-container" style="padding:64px 16px; text-align: center;">
+  <a href="survey.html" class="w3-button w3-large" style="background-color: #006633; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; transition: all 0.3s;" onmouseover="this.style.backgroundColor='#004d26';" onmouseout="this.style.backgroundColor='#006633';">
+    <i class="fa fa-clipboard"></i> Take the CS Department Survey
+  </a>
+</div>
+
+<!-- Contact Section -->
+<!-- <div class="w3-container w3-light-grey" style="padding:128px 16px" id="contact">
+  <h3 class="w3-center">CONTACT</h3>
+  <p class="w3-center w3-large">Lets get in touch. Send us a message:</p>
+  <div style="margin-top:48px">
+    <p><i class="fa fa-map-marker fa-fw w3-xxlarge w3-margin-right"></i> Chicago, US</p>
+    <p><i class="fa fa-phone fa-fw w3-xxlarge w3-margin-right"></i> Phone: +00 151515</p>
+    <p><i class="fa fa-envelope fa-fw w3-xxlarge w3-margin-right"> </i> Email: mail@mail.com</p>
+    <br>
+    <form action="/action_page.php" target="_blank">
+      <p><input class="w3-input w3-border" type="text" placeholder="Name" required name="Name"></p>
+      <p><input class="w3-input w3-border" type="text" placeholder="Email" required name="Email"></p>
+      <p><input class="w3-input w3-border" type="text" placeholder="Subject" required name="Subject"></p>
+      <p><input class="w3-input w3-border" type="text" placeholder="Message" required name="Message"></p>
+      <p>
+        <button class="w3-button w3-black" type="submit">
+          <i class="fa fa-paper-plane"></i> SEND MESSAGE
+        </button>
+      </p>
+    </form>
+    <img src="/w3images/map.jpg" class="w3-image w3-greyscale" style="width:100%;margin-top:48px">
+  </div>
+</div> -->
+
+<!-- Footer -->
+<footer class="w3-center w3-padding-64" style="background: linear-gradient(to bottom, #006633 0%, #006633 50%, #FFCC33 50%, #FFCC33 100%); color: white;">
+  <a href="#top" onclick="event.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});" class="w3-button" style="background-color: #FFCC33; color: #006633; border: 2px solid white; margin-bottom: 20px; cursor: pointer;"><i class="fa fa-arrow-up w3-margin-right"></i>To the top</a>
+  <p style="color: black; margin-top: 20px;">George Mason University - Computer Science Department</p>
+  <p style="margin-top: 15px;">
+    <a href="index.html" style="color: #006633; text-decoration: none; font-size: 0.9em; font-weight: 500;">← Back to My Page</a>
+  </p>
+</footer>
+ 
+<script>
+/* Closes any open popups and cleans up the URL. The tricky part here is preserving the scroll position - 
+   when you close a popup, browsers sometimes jump to the top, so we save where you were and restore it. 
+   Also removes the hash from the URL so the popup doesn't reopen if you refresh. */
+function closePopup(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+    var popups = document.querySelectorAll('.popup');
+    popups.forEach(function(popup) {
+        popup.style.display = 'none';
+    });
+    if (window.history && window.history.pushState) {
+        window.history.pushState('', document.title, window.location.pathname + window.location.search);
+    } else {
+        window.location.hash = '';
+    }
+    window.scrollTo(0, scrollPosition);
+    setTimeout(function() {
+        window.scrollTo(0, scrollPosition);
+    }, 10);
+}
+
+/* Opens a popup by its ID. First closes any existing popups, then sets the URL hash (which triggers the CSS :target selector),
+   shows the popup, and makes sure your scroll position stays put. The small delay ensures the previous popup is fully closed first. */
+function openPopup(popupId) {
+    closePopup();
+    setTimeout(function() {
+        var popup = document.getElementById(popupId);
+        if (popup) {
+            var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+            window.location.hash = popupId;
+            popup.style.display = 'block';
+            window.scrollTo(0, scrollPosition);
+        }
+    }, 10);
+}
+
+/* Sets up all the event listeners when the page loads. Handles three main things: 
+   1) Makes all the grad program links (ending in -ms) open their popups when clicked
+   2) Lets you close popups by clicking outside the content area (on the dark overlay)
+   3) Handles browser back/forward buttons so popups open/close correctly when navigating history
+   4) Checks if there's a hash in the URL when the page first loads and opens that popup if needed */
+document.addEventListener('DOMContentLoaded', function() {
+    var popupLinks = document.querySelectorAll('a[href^="#"]');
+    popupLinks.forEach(function(link) {
+        var href = link.getAttribute('href');
+        if (href && href.startsWith('#') && href.endsWith('-ms')) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var popupId = href.substring(1);
+                openPopup(popupId);
+            });
+        }
+    });
+    
+    var popups = document.querySelectorAll('.popup');
+    popups.forEach(function(popup) {
+        popup.addEventListener('click', function(e) {
+            if (e.target === popup) {
+                closePopup();
+            }
+        });
+        
+        var popupContent = popup.querySelector('.popup-content');
+        if (popupContent) {
+            popupContent.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+    });
+    
+    window.addEventListener('hashchange', function() {
+        var hash = window.location.hash.substring(1);
+        if (hash && hash.endsWith('-ms')) {
+            var popup = document.getElementById(hash);
+            if (popup) {
+                var allPopups = document.querySelectorAll('.popup');
+                allPopups.forEach(function(p) {
+                    p.style.display = 'none';
+                });
+                popup.style.display = 'block';
+            }
+        } else {
+            var allPopups = document.querySelectorAll('.popup');
+            allPopups.forEach(function(p) {
+                p.style.display = 'none';
+            });
+        }
+    });
+    
+    var initialHash = window.location.hash.substring(1);
+    if (initialHash && initialHash.endsWith('-ms')) {
+        var initialPopup = document.getElementById(initialHash);
+        if (initialPopup) {
+            initialPopup.style.display = 'block';
+        }
+    }
+});
+</script>
+
+</body>
+</html>

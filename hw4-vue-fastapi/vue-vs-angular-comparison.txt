@@ -1,0 +1,130 @@
+================================================================================
+Vue 3 (this project) vs Angular — comparison for the Student Survey app
+================================================================================
+This note compares how the same kind of student-survey UI is built in this
+repository (Vue 3 + Vue Router + plain JavaScript) versus a typical Angular
+version (as in your original template: Angular + Reactive Forms + Router).
+
+--------------------------------------------------------------------------------
+BIGGEST SIMILARITIES
+--------------------------------------------------------------------------------
+
+1) Component + template split
+   Both frameworks use a template (HTML-like markup) bound to component logic.
+   Fields, labels, validation messages, and navigation are organized the same
+   way conceptually.
+
+2) Single-page application routing
+   Angular: RouterModule, routerLink, routes with paths like /survey/:id.
+   Vue: vue-router, <router-link>, routes in src/router/index.js.
+   Same ideas: home, new survey, edit by id, student list.
+
+3) Declarative conditional and list rendering
+   Angular: *ngIf, *ngFor.
+   Vue: v-if / v-else-if, v-for.
+   Example: show the table only when surveys exist; loop rows in the list.
+
+4) Class and style binding
+   Angular: [class.submit-message--success]="...".
+   Vue: :class="submitMessageClass" or object/array syntax.
+   Both tie CSS classes to component state.
+
+5) Event binding
+   Angular: (ngSubmit), (blur), (click).
+   Vue: @submit.prevent, @blur, @click.
+   Same events; different prefix/syntax.
+
+6) Shared look-and-feel
+   This Vue app reuses the same CSS class names (heading-box, nav-buttons,
+   survey-container, form-control, etc.) so the layout matches the Angular page.
+
+7) HTTP to a REST API
+   Angular often uses HttpClient and Observables; this Vue app uses fetch()
+   in a small module (StudentServeyService.js). Both POST/PUT JSON bodies and
+   handle success/error for create, update, list, delete.
+
+8) Create vs edit mode
+   Both check a route parameter (id present or not) and branch between
+   “new survey” and “update survey” (isEditMode in Vue; same idea in Angular).
+
+
+--------------------------------------------------------------------------------
+BIGGEST DIFFERENCES
+--------------------------------------------------------------------------------
+
+1) Forms: Reactive Forms vs v-model (largest day-to-day change)
+   Angular: FormGroup, formControlName="firstName", centralized validators,
+   sometimes FormBuilder.
+   Vue (this app): one plain object, e.g. form: { firstName, lastName, ... },
+   and v-model="form.firstName" on each input.
+   Checkboxes for “liked most”: Angular often uses custom (change) handlers
+   and a helper like toggleLikedMost / isLikedMostSelected. Vue can bind an
+   array directly: v-model="form.likedMost" with :value="item.value" on each
+   checkbox — less boilerplate for multi-select checkboxes.
+   Radios and selects still map cleanly: formControlName vs v-model.
+
+2) Language and build mental model
+   Angular apps are commonly TypeScript-first with decorators (@Component).
+   This Vue app uses the Options API in .vue files (data, computed, methods,
+   mounted) and JavaScript. (Vue also supports TypeScript and Composition API.)
+
+3) Dependency injection vs imports
+   Angular injects services (constructor injection).
+   Vue: plain ES module imports, e.g. import { createSurvey } from '...Service.js'.
+
+4) Change detection / reactivity
+   Angular uses its own zone and change detection; you sometimes call
+   ChangeDetectorRef or use async pipe with Observables.
+   Vue 3 uses a reactive proxy system; updating this.form.firstName updates the
+   DOM without FormControl APIs.
+
+5) Module bootstrapping
+   Angular: NgModule, bootstrap component, imports array.
+   Vue: createApp(App).use(router).mount('#app') in main.js.
+
+6) Template micro-syntax
+   Angular: *ngIf="zipStatusMessage" inside structural directive syntax.
+   Vue: v-if="zipStatusMessage" on the element (no “star” prefix).
+   Angular: routerLink="/path". Vue: <router-link to="/path">.
+
+7) Submit handling
+   Angular: (ngSubmit)="onSubmit()" on <form [formGroup]="...">.
+   Vue: @submit.prevent="onSubmit" to prevent default navigation and call a method.
+
+8) Lifecycle hooks
+   Angular: ngOnInit() for route param + initial load.
+   Vue: mounted() with this.$route.params.id (or useRoute() in Composition API).
+
+9) Backend coupling (project-specific)
+   Your Angular homework stack might call a Java/Spring API. This Vue frontend
+   is wired to FastAPI routes under /api/surveys (see vue.config.js proxy).
+   The comparison above is about the front-end frameworks; the server
+   technology can differ while the JSON shape stays similar.
+
+
+--------------------------------------------------------------------------------
+QUICK “SYNTAX MAP” (Angular -> Vue)
+--------------------------------------------------------------------------------
+routerLink=""              ->  <router-link to="/">
+*ngIf                      ->  v-if
+*ngFor="let x of items"   ->  v-for="x in items" :key="..."
+[formGroup]               ->  (no direct equivalent; use v-model + object)
+formControlName="x"       ->  v-model="form.x"
+(ngSubmit)                ->  @submit.prevent
+(blur)="fn()"             ->  @blur="fn"
+(click)="fn()"            ->  @click="fn"
+[class.foo]="expr"        ->  :class="{ foo: expr }" or computed class
+{{ isEditMode ? ... }}    ->  same mustache interpolation in Vue templates
+
+
+--------------------------------------------------------------------------------
+SUMMARY IN ONE LINE
+--------------------------------------------------------------------------------
+Similar: components, router, templates, CSS, REST calls, and overall UX.
+Different: Angular centralizes form state in FormGroup/FormControl; Vue binds
+inputs directly with v-model to a reactive data object — that is usually the
+biggest practical change when porting this survey from Angular to Vue.
+
+================================================================================
+End of document
+================================================================================

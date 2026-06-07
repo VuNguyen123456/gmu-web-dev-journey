@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CS Department Survey - George Mason University</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+/* Using Arial font for everything: clean and readable */
+body,h1,h2,h3,h4,h5,h6 {font-family: Arial, Helvetica, sans-serif}
+
+/* Light gray background for the whole page: gives it a nice soft look */
+body { background-color: #f5f5f5; }
+
+/* Headings get that classic GMU green color */
+h1 { color: #006633; }
+h3 { color: #006633; border-bottom: 2px solid #FFCC33; }
+
+/* The header box at the top: GMU green border, white background, centered */
+.heading-box {
+  border: 5px solid #006633;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 90%;
+  background-color: white;
+  text-align: center;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Form field styling: spacing between fields, labels in GMU green, required fields marked in red */
+.form-control { margin-bottom: 20px; }
+.form-control label { display: block; margin-bottom: 5px; color: #006633; }
+.form-control label .required { color: red; }
+/* All form inputs get full width, some padding, and a simple border */
+.form-control input, .form-control textarea, .form-control select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+/* When you focus on an input, it highlights with GMU gold: nice visual feedback */
+.form-control input:focus, .form-control textarea:focus, .form-control select:focus {
+  border-color: #FFCC33;
+  outline: 2px solid #FFCC33;
+}
+
+/* Required asterisks for checkbox and radio groups also get red color */
+.checkbox-group .required, .radio-group .required { color: red; }
+
+/* Submit button*/
+button[type="submit"] {
+  background-color: #006633;
+  color: white;
+  padding: 12px 24px;
+  margin-top: 20px;
+  border: none;
+}
+button[type="submit"]:hover { background-color: #004d26; }
+
+/* Links */
+a { color: #006633; }
+a:hover { color: #004d26; }
+
+/* The main survey container */
+.survey-container {
+  background: #fff;
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 40px;
+  border: 2px solid #006633;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header section: GMU branded header box with department name -->
+<div class="heading-box" style="margin-top: 20px;">
+  <h1>George Mason University - Computer Science Department</h1>
+</div>
+
+<!-- Main survey container -->
+<div class="survey-container">
+  <!-- Back link -->
+  <a href="csdep.html" class="back-link"><i class="fa fa-arrow-left"></i> Back to CS Department Page</a>
+  <br><br>
+  <h3 class="w3-center">Survey</h3>
+  <p class="w3-center w3-large">Please fill out the survey to help us improve our website.</p>
+  <!-- Main survey form: autocomplete is enabled to help users fill it out faster -->
+  <form id="form" autocomplete="on">
+    <!-- Personal Information Section: All required fields marked with red asterisk -->
+    <div class="form-control">
+        <label for="username" id="label-username">Username <span class="required">*</span></label>
+        <input type="text" id="username" name="username" autocomplete="username" required autofocus placeholder="jdoe" />
+    </div>
+    <div class="form-control">
+      <label for="street-address" id="label-street-address">Street Address <span class="required">*</span></label>
+      <input type="text" id="street-address" name="street-address" autocomplete="street-address" required placeholder="123 Main St" />
+    </div>
+    <div class="form-control">
+        <label for="city" id="label-city">City <span class="required">*</span></label>
+        <input type="text" id="city" name="city" autocomplete="address-level2" required placeholder="Fairfax" />
+    </div>
+    <div class="form-control">
+        <label for="state" id="label-state">State <span class="required">*</span></label>
+        <input type="text" id="state" name="state" autocomplete="address-level1" required placeholder="VA" />
+    </div>
+    <div class="form-control">
+        <label for="zip" id="label-zip">Zip <span class="required">*</span></label>
+        <input type="text" id="zip" name="zip" autocomplete="postal-code" required placeholder="22030" />
+    </div>
+    <div class="form-control">
+        <label for="phone-number" id="label-phone-number">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="phone-number" name="phone-number" autocomplete="tel" required placeholder="(703) 555-1234" />
+    </div>
+    <div class="form-control">
+        <label for="email" id="label-email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required placeholder="john.doe@example.com" />
+    </div>
+    <!-- Optional fields: URL and survey date don't have required asterisks -->
+    <div class="form-control">
+        <label for="url" id="label-url">URL</label>
+        <input type="url" id="url" name="url" autocomplete="url" placeholder="https://www.example.com" />
+    </div>
+    <div class="form-control">
+        <label for="survey-date" id="label-survey-date">Date of Survey</label>
+        <input type="date" id="survey-date" name="survey-date" autocomplete="off" title="MM/DD/YYYY (e.g., 01/24/2025)" />
+    </div>
+    <!-- High School Graduation Date: Split into month and year fields using flexbox layout -->
+    <div class="form-control">
+        <label for="grad-month" id="label-grad-month">High School Graduation Date</label>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+            <div style="flex: 1;">
+                <label for="grad-month" style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #666;">Month</label>
+                <!-- Using datalist for month input: gives dropdown suggestions as user types -->
+                <input type="text" id="grad-month" name="grad-month" list="months" autocomplete="off" placeholder="Jan" />
+                <datalist id="months">
+                    <option value="Jan">January</option>
+                    <option value="Feb">February</option>
+                    <option value="Mar">March</option>
+                    <option value="Apr">April</option>
+                    <option value="May">May</option>
+                    <option value="Jun">June</option>
+                    <option value="Jul">July</option>
+                    <option value="Aug">August</option>
+                    <option value="Sep">September</option>
+                    <option value="Oct">October</option>
+                    <option value="Nov">November</option>
+                    <option value="Dec">December</option>
+                </datalist>
+            </div>
+            <div style="flex: 1;">
+                <label for="grad-year" style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #666;">Year</label>
+                <!-- Year field with pattern validation: must be 4 digits -->
+                <input type="text" id="grad-year" name="grad-year" autocomplete="off" placeholder="2024" pattern="[0-9]{4}" maxlength="4" />
+            </div>
+        </div>
+    </div>
+    <!-- Checkbox group: users can select multiple options about what they like -->
+    <div class="checkbox-group">
+      <div><label>What do you like most about the campus?</label></div>
+      <label>
+        <input type="checkbox" name="campus" value="Student"> Student
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Location"> Location
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Campus"> Campus
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Atmosphere"> Atmosphere
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Dorm Rooms"> Dorm Rooms
+      </label>
+      <label>
+        <input type="checkbox" name="campus" value="Sports"> Sports
+      </label>
+    </div>
+    <!-- Radio group: users must select exactly one option (required field) -->
+    <div class="radio-group">
+      <div><label>How did you become interested in the university? <span class="required">*</span></label></div>
+      <label>
+        <input type="radio" name="interest_source" value="friends" required>
+        Friends
+      </label>
+      <label>
+        <input type="radio" name="interest_source" value="television" required>
+        Television
+      </label> 
+      <label>
+        <input type="radio" name="interest_source" value="internet" required>
+        Internet
+      </label>
+      <label>
+        <input type="radio" name="interest_source" value="other" required>
+        Other
+      </label>
+    </div>
+    <!-- Recommendation dropdown: required field with three options -->
+    <div class="form-control">
+      <label for="recommendation" id="label-recommendation">How likely are you to recommend this school to other prospective students? <span class="required">*</span></label>
+      <select id="recommendation" name="recommendation" required>
+        <option value="">-- Please select an option --</option>
+        <option value="Very Likely">Very Likely</option>
+        <option value="Likely">Likely</option>
+        <option value="Unlikely">Unlikely</option>
+      </select>
+    </div>
+    <!-- Optional comments section: textarea for longer responses -->
+    <div class="form-control">
+      <label for="comments" id="label-comments">Additional Comments</label>
+      <textarea id="comments" name="comments" autocomplete="off" rows="5" placeholder="I really enjoyed visiting the campus and learning about the CS programs..."></textarea>
+    </div>
+    <!-- Submit button: triggers form submission -->
+    <button type="submit" value="submit">Submit</button>
+  </form>
+  <!-- Another back link at the bottom of the form for convenience -->
+  <div style="text-align: center; margin-top: 30px;">
+    <a href="csdep.html" class="back-link"><i class="fa fa-arrow-left"></i> Back to CS Department Page</a>
+  </div>
+</div>
+
+<!-- Footer with GMU colors: green on top, gold on bottom gradient -->
+<footer class="w3-center w3-padding-64" style="background: linear-gradient(to bottom, #006633 0%, #006633 50%, #FFCC33 50%, #FFCC33 100%); color: white; margin-top: 40px;">
+  <p style="color: white; margin-top: 20px;">George Mason University - Computer Science Department</p>
+  <p style="color: #FFCC33; margin-top: 10px;">© 2025 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

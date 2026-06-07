@@ -1,0 +1,186 @@
+<!--
+  Vu Nguyen (NetID: vnguy7, Gnumber: G01390056).
+  This HTML template renders the student survey form used for both submission and update flows.
+-->
+<div id="top" class="heading-box" style="margin-top: 20px;">
+  <h1>George Mason University - Student Survey Form</h1>
+</div>
+
+<div class="nav-buttons">
+  <a class="nav-btn nav-btn--primary" routerLink="">Home</a>
+  <a class="nav-btn nav-btn--secondary" routerLink="/student-list">Student List</a>
+</div>
+
+<div class="survey-container">
+  <h3 class="w3-center">{{ isEditMode ? 'Update Student Survey' : 'Student Survey' }}</h3>
+  <p class="w3-center w3-large">
+    Please fill out the survey. Fields marked with <span class="required">*</span> are required.
+  </p>
+
+  <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()" autocomplete="on">
+    <div class="form-control">
+      <label for="firstName">First Name <span class="required">*</span></label>
+      <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name" />
+    </div>
+
+    <div class="form-control">
+      <label for="lastName">Last Name <span class="required">*</span></label>
+      <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name" />
+    </div>
+
+    <div class="form-control">
+      <label for="streetAddress">Street Address <span class="required">*</span></label>
+      <input id="streetAddress" type="text" formControlName="streetAddress" autocomplete="street-address" />
+    </div>
+
+    <div class="form-control">
+      <label for="city">City <span class="required">*</span></label>
+      <input id="city" type="text" formControlName="city" autocomplete="address-level2" />
+    </div>
+
+    <div class="form-control">
+      <label for="state">State <span class="required">*</span></label>
+      <input id="state" type="text" formControlName="state" autocomplete="address-level1" />
+    </div>
+
+    <div class="form-control">
+      <label for="zip">Zip <span class="required">*</span></label>
+      <input
+        id="zip"
+        type="text"
+        formControlName="zip"
+        autocomplete="postal-code"
+        (blur)="populateFromZIPCode(surveyForm.get('zip')?.value)"
+      />
+      <div *ngIf="zipStatusMessage" style="color:red; margin-top: 6px;">
+        {{ zipStatusMessage }}
+      </div>
+    </div>
+
+    <div class="form-control">
+      <label for="telephone">Telephone Number <span class="required">*</span></label>
+      <input id="telephone" type="tel" formControlName="telephone" autocomplete="tel" />
+    </div>
+
+    <div class="form-control">
+      <label for="email">E-mail <span class="required">*</span></label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+    </div>
+
+    <div class="form-control">
+      <label for="surveyDate">Date of Survey <span class="required">*</span></label>
+      <input id="surveyDate" type="date" formControlName="surveyDate" autocomplete="off" />
+    </div>
+
+    <div class="checkbox-group">
+      <div><label>What did you like most about the campus?</label></div>
+
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isLikedMostSelected('students')"
+          (change)="toggleLikedMost('students', $any($event.target).checked)"
+        />
+        Students
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isLikedMostSelected('location')"
+          (change)="toggleLikedMost('location', $any($event.target).checked)"
+        />
+        Location
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isLikedMostSelected('campus')"
+          (change)="toggleLikedMost('campus', $any($event.target).checked)"
+        />
+        Campus
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isLikedMostSelected('atmosphere')"
+          (change)="toggleLikedMost('atmosphere', $any($event.target).checked)"
+        />
+        Atmosphere
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isLikedMostSelected('dorm rooms')"
+          (change)="toggleLikedMost('dorm rooms', $any($event.target).checked)"
+        />
+        Dorm Rooms
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isLikedMostSelected('sports')"
+          (change)="toggleLikedMost('sports', $any($event.target).checked)"
+        />
+        Sports
+      </label>
+    </div>
+
+    <div class="radio-group">
+      <div>
+        <label>How did you become interested in the university? <span class="required">*</span></label>
+      </div>
+      <label>
+        <input type="radio" formControlName="interestSource" value="friends" />
+        Friends
+      </label>
+      <label>
+        <input type="radio" formControlName="interestSource" value="television" />
+        Television
+      </label>
+      <label>
+        <input type="radio" formControlName="interestSource" value="internet" />
+        Internet
+      </label>
+      <label>
+        <input type="radio" formControlName="interestSource" value="other" />
+        Other
+      </label>
+    </div>
+
+    <div class="form-control">
+      <label for="recommendation">
+        How likely are you to recommend this school to other prospective students?
+        <span class="required">*</span>
+      </label>
+      <select id="recommendation" formControlName="recommendation">
+        <option value="">-- Please select an option --</option>
+        <option value="Very Likely">Very Likely</option>
+        <option value="Likely">Likely</option>
+        <option value="Unlikely">Unlikely</option>
+      </select>
+    </div>
+
+    <div class="form-control">
+      <label for="comments">Additional Comments</label>
+      <textarea id="comments" formControlName="comments" rows="5"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="form-btn form-btn--primary">
+        {{ isEditMode ? 'Update' : 'Submit' }}
+      </button>
+      <button type="button" class="form-btn form-btn--secondary" (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+
+    <p
+      *ngIf="submitStatusMessage"
+      class="submit-message"
+      [class.submit-message--success]="submitStatusType === 'success'"
+      [class.submit-message--error]="submitStatusType === 'error'"
+    >
+      {{ submitStatusMessage }}
+    </p>
+  </form>
+</div>
