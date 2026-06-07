@@ -20,6 +20,7 @@ VIDEO_LINK.txt
 .env.local
 .env.*.local
 !.env.example
+**/application-local.properties
 *.pem
 *.key
 

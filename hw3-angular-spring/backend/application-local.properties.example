@@ -1,0 +1,9 @@
+# Copy to backend/src/main/resources/application-local.properties (gitignored)
+# Spring Boot loads it via spring.config.import in application.properties.
+#
+# Alternatively, set environment variables before running:
+#   DB_USERNAME=root
+#   DB_PASSWORD=your_password_here
+
+spring.datasource.username=root
+spring.datasource.password=YOUR_PASSWORD_HERE
